@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Template_Angular_FT/Template_Angular_FT.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+</Solution>
