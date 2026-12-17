@@ -3,6 +3,12 @@ import { Router, NavigationEnd } from '@angular/router';
 
 @Component({ selector: 'app-root', templateUrl: './app.html', styleUrl: './app.scss', standalone: false })
 export class App {
+  authMode: 'login' | 'register' | null = null;
+  demoUser = '';
+  openAuth(mode: 'login' | 'register'): void { this.authMode = mode; }
+  closeAuth(): void { this.authMode = null; }
+  demoLogin(name: string): void { this.demoUser = name.trim() || 'Гість'; this.closeAuth(); }
+  logout(): void { this.demoUser = ''; }
   @ViewChild('pageContent') pageContent?: ElementRef<HTMLElement>;
   constructor(private router: Router) {
     this.router.events.subscribe(event => {
