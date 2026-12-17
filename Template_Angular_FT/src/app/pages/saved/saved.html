@@ -1,1 +1,5 @@
-<p>saved works!</p>
+<section class="saved-page"><h1>Обрані квартири</h1><div class="saved-grid">
+@for (a of apartments; track a.id) {
+<article><img [src]="a.image" [alt]="a.name"><div><h2>{{a.name}}</h2><p>{{a.price | currency:'USD':'symbol':'1.0-0'}}</p><p>{{a.address}}</p><a [href]="a.url" target="_blank" rel="noopener noreferrer">Переглянути оголошення</a><button (click)="remove(a.id)">Видалити з обраного ♥</button></div></article>
+} @empty {<p>Поки немає обраних квартир. <a routerLink="/" fragment="apartments">Переглянути квартири</a></p>}
+</div></section>
