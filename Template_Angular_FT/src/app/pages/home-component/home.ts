@@ -1,5 +1,6 @@
 
 import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 
 interface Apartment {
@@ -20,7 +21,7 @@ interface Apartment {
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './home.html',
   styleUrl: './home.scss',
   
@@ -89,12 +90,38 @@ export class HomeComponent {
   // Масив для відображення результатів пошуку
   filteredApartments: Apartment[] = [...this.apartments];
 
+  city = 'Харків';
+  type = 'Квартира';
+  price = 'Будь-яка';
+  area = 'Будь-яка';
+
+  constructor() {
+    const saved = this.readFavorites();
+    this.apartments.forEach(a => a.isFavorite = saved.some(x => x.id === a.id));
+  }
+
+  private readFavorites(): Apartment[] {
+    try { return JSON.parse(localStorage.getItem('eerror-favorites') || '[]'); }
+    catch { return []; }
+  }
+
   searchApartments(): void {
-    this.filteredApartments = [...this.apartments];
+    this.filteredApartments = this.apartments.filter(a =>
+      this.city === 'Харків' && this.type === 'Квартира' &&
+      (this.price === 'Будь-яка' || (this.price === 'До $50 000' && a.price < 50000) ||
+       (this.price === '$50 000–100 000' && a.price >= 50000 && a.price < 100000) ||
+       (this.price === 'Від $100 000' && a.price >= 100000)) &&
+      (this.area === 'Будь-яка' || (this.area === 'До 40 м²' && a.area < 40) ||
+       (this.area === '40–70 м²' && a.area >= 40 && a.area < 70) ||
+       (this.area === 'Від 70 м²' && a.area >= 70)));
+    document.getElementById('apartments')?.scrollIntoView({behavior:'smooth'});
   }
 
   toggleFavorite(apartment: Apartment): void {
     apartment.isFavorite = !apartment.isFavorite;
+    const saved = this.readFavorites().filter(a => a.id !== apartment.id);
+    if (apartment.isFavorite) saved.push(apartment);
+    localStorage.setItem('eerror-favorites', JSON.stringify(saved));
   }
   openApartment(apartment: Apartment): void {
   if (apartment.url) {
