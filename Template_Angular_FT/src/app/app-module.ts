@@ -7,7 +7,6 @@ import { CanvasCube } from './components/canvas-cube/canvas-cube';
 import { CanvasHouse } from './components/canvas-house/canvas-house';
 import { CanvasCharacter } from './components/canvas-character/canvas-character';
 import { Levkakrut } from './components/levkakrut/levkakrut';
-import { Search } from './pages/search/search';
 import { Saved } from './pages/saved/saved';
 import { MapHouses } from './pages/map-houses/map-houses';
 import { GoogleMapsModule } from '@angular/google-maps';
@@ -22,7 +21,6 @@ import { ChosenOption } from './pages/chosen-option/chosen-option';
     CanvasHouse,
     CanvasCharacter,
     Levkakrut,
-    Search,
     Saved,
     MapHouses,
     MapSearch,
