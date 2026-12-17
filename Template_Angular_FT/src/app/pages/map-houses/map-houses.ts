@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef, NgZone } from '@angular/core';
 
 @Component({
   selector: 'app-map-houses',
@@ -58,6 +58,8 @@ export class MapHouses implements OnInit {
     url: string;
   }[] = [];
 
+  constructor(private cdr: ChangeDetectorRef, private zone: NgZone) {}
+
   ngOnInit(): void {
 
     this.markerOptions = {
@@ -81,6 +83,7 @@ export class MapHouses implements OnInit {
 
             const location = results[0].geometry.location;
 
+            this.zone.run(() => {
             this.markers = [
               ...this.markers,
               {
@@ -94,7 +97,9 @@ export class MapHouses implements OnInit {
               }
             ];
 
-            console.log('Маркер додано:', house.title);
+            this.cdr.markForCheck();
+            });
+            console.log('Маркер додано:', house.title, location.toJSON());
 
           } else {
             console.warn(
