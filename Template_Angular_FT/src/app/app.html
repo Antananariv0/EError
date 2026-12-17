@@ -15,8 +15,12 @@
     <div class="nav-actions">
       <button class="icon-button" routerLink="/search" aria-label="Пошук">⌕</button>
       <button class="icon-button" routerLink="/saved" aria-label="Обране">♡</button>
-      <button class="login-button">Увійти</button>
-      <button class="register-button">Реєстрація</button>
+      @if (demoUser) {
+        <span>{{demoUser}}</span><button class="login-button" (click)="logout()">Вийти</button>
+      } @else {
+        <button class="login-button" (click)="openAuth('login')">Увійти</button>
+        <button class="register-button" (click)="openAuth('register')">Реєстрація</button>
+      }
     </div>
   </header>
 <main class="page-content" #pageContent>
@@ -24,4 +28,18 @@
 </main>
 @if (showBack) {
   <button type="button" class="back-button" (click)="goBack()">← На головну</button>
+}
+
+@if (authMode) {
+<div class="auth-overlay" (click)="closeAuth()">
+<section class="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="auth-title" (click)="$event.stopPropagation()" (keydown.escape)="closeAuth()">
+<button class="auth-close" aria-label="Закрити" (click)="closeAuth()">×</button>
+<h2 id="auth-title">{{authMode === 'login' ? 'Вхід' : 'Реєстрація'}}</h2>
+<p>Демонстраційний режим. Справжній акаунт не створюється.</p>
+<form (submit)="$event.preventDefault(); demoLogin(nickname.value)">
+<label>Псевдонім<input #nickname required maxlength="40" placeholder="Ваш псевдонім"></label>
+<button class="auth-submit" type="submit">{{authMode === 'login' ? 'Увійти в деморежим' : 'Створити демопрофіль'}}</button>
+</form>
+<button class="auth-switch" (click)="openAuth(authMode === 'login' ? 'register' : 'login')">{{authMode === 'login' ? 'Реєстрація' : 'Вже є акаунт? Увійти'}}</button>
+</section></div>
 }
