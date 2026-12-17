@@ -24,7 +24,7 @@
           <span class="field-icon">♧</span>
           <span class="field-content">
             <small>Місто</small>
-            <select>
+            <select [(ngModel)]="city">
               <option>Харків</option>
               <option>Київ</option>
               <option>Львів</option>
@@ -36,7 +36,7 @@
           <span class="field-icon">▦</span>
           <span class="field-content">
             <small>Тип житла</small>
-            <select>
+            <select [(ngModel)]="type">
               <option>Квартира</option>
               <option>Будинок</option>
               <option>Таунхаус</option>
@@ -48,7 +48,7 @@
           <span class="field-icon">ⓢ</span>
           <span class="field-content">
             <small>Ціна</small>
-            <select>
+            <select [(ngModel)]="price">
               <option>Будь-яка</option>
               <option>До $50 000</option>
               <option>$50 000–100 000</option>
@@ -61,7 +61,7 @@
           <span class="field-icon">☷</span>
           <span class="field-content">
             <small>Площа</small>
-            <select>
+            <select [(ngModel)]="area">
               <option>Будь-яка</option>
               <option>До 40 м²</option>
               <option>40–70 м²</option>
@@ -118,7 +118,7 @@
     </div>
 
     <div class="apartment-grid">
-      @for (apartment of apartments; track apartment.id) {
+      @for (apartment of filteredApartments; track apartment.id) {
         <article
     class="apartment-card"
     [class.clickable]="apartment.url"
@@ -162,7 +162,7 @@
           </div>
         </article>
       } @empty {
-        <p class="empty-message">Квартир поки немає.</p>
+        <p class="empty-message">За вибраними фільтрами квартир не знайдено.</p>
       }
     </div>
   </section>
