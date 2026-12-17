@@ -37,7 +37,7 @@ export class CanvasCharacter {
     scene.add(new THREE.AmbientLight(0xffffff, 3));
     scene.add(this.light);
 
-    const camera = new THREE.PerspectiveCamera(75, this.aspect, 0.1, 1000);
+    const camera = new THREE.PerspectiveCamera(100, this.aspect, 0.1, 1000);
     camera.position.z = 1;
     camera.position.y = 1;
 

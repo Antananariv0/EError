@@ -1,0 +1,28 @@
+<div class="map-page">
+
+  <div class="map-heading">
+    <h1>Карта нерухомості</h1>
+    <p>Натисніть на будиночок, щоб переглянути квартиру</p>
+  </div>
+
+  <google-map
+    height="75vh"
+    width="100%"
+    [center]="center"
+    [zoom]="zoom"
+    [options]="options">
+
+    @for (house of markers; track house.id) {
+
+      <map-marker
+        [position]="house.position"
+        [options]="markerOptions"
+        [title]="house.title"
+        (mapClick)="openApartment(house.url)">
+      </map-marker>
+
+    }
+
+  </google-map>
+
+</div>

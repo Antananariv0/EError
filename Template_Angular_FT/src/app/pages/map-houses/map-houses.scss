@@ -1,0 +1,34 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.map-page {
+  padding: 25px 40px;
+  background: #f8f5ef;
+  min-height: 100vh;
+}
+
+.map-heading {
+  margin-bottom: 25px;
+}
+
+.map-heading h1 {
+  font-family: Georgia, serif;
+  font-size: 36px;
+  font-weight: 500;
+  color: #65482f;
+  margin: 0 0 10px;
+}
+
+.map-heading p {
+  font-size: 15px;
+  color: #8c7b6b;
+}
+
+google-map {
+  display: block;
+  overflow: hidden;
+  border-radius: 20px;
+  box-shadow: 0 5px 25px rgba(65, 45, 30, 0.15);
+}

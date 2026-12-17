@@ -1,14 +1,27 @@
-<div class="container col">
-  <div class="col-w gap12">
-    <img src="images/student.png" width="240" alt="student" />
-    <div class="col-m">
-      <p class="fsb64 cr3">Welcome</p>
-      <p class="fsb32 cr3">my brilliant student</p>
+  <header class="navbar">
+    <a class="logo" routerLink="/">
+      <span class="logo-icon">⌂</span>
+      <span>EError</span>
+    </a>
+
+    <nav class="nav-links">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Головна</a>
+      <a routerLink="/" fragment="apartments">Квартири</a>
+      <a (click)="openMap()">Карта</a>
+      <a routerLink="/saved" routerLinkActive="active">Обране</a>
+      <a routerLink="/" fragment="about">Про нас</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-button" aria-label="Пошук">⌕</button>
+      <button class="icon-button" aria-label="Обране">♡</button>
+      <button class="login-button">Увійти</button>
+      <button class="register-button">Реєстрація</button>
     </div>
-  </div>
-  <div class="row gap32">
-    <app-canvas-cube/>
-    <app-canvas-house/>
-    <app-canvas-character/>
-  </div>
-</div>
+  </header>
+<main class="page-content" #pageContent>
+  <router-outlet></router-outlet>
+</main>
+@if (showBack) {
+  <button type="button" class="back-button" (click)="goBack()">← На головну</button>
+}

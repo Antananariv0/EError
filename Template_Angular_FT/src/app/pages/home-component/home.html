@@ -1,0 +1,169 @@
+
+<div class="home-page">
+  <!-- Навігація -->
+
+
+  <!-- Головний банер -->
+  <section class="hero">
+    <div class="hero-content">
+      <p class="eyebrow">НЕРУХОМІСТЬ ХАРКОВА</p>
+
+      <h1>
+        Знайдіть квартиру,<br />
+        у якій хочеться жити
+      </h1>
+
+      <p class="hero-description">
+        Понад 1200 актуальних оголошень. Зручний пошук,
+        карта, перевірені забудовники.
+      </p>
+
+      <!-- Панель пошуку -->
+      <div class="search-panel">
+        <label class="search-field">
+          <span class="field-icon">♧</span>
+          <span class="field-content">
+            <small>Місто</small>
+            <select>
+              <option>Харків</option>
+              <option>Київ</option>
+              <option>Львів</option>
+            </select>
+          </span>
+        </label>
+
+        <label class="search-field">
+          <span class="field-icon">▦</span>
+          <span class="field-content">
+            <small>Тип житла</small>
+            <select>
+              <option>Квартира</option>
+              <option>Будинок</option>
+              <option>Таунхаус</option>
+            </select>
+          </span>
+        </label>
+
+        <label class="search-field">
+          <span class="field-icon">ⓢ</span>
+          <span class="field-content">
+            <small>Ціна</small>
+            <select>
+              <option>Будь-яка</option>
+              <option>До $50 000</option>
+              <option>$50 000–100 000</option>
+              <option>Від $100 000</option>
+            </select>
+          </span>
+        </label>
+
+        <label class="search-field">
+          <span class="field-icon">☷</span>
+          <span class="field-content">
+            <small>Площа</small>
+            <select>
+              <option>Будь-яка</option>
+              <option>До 40 м²</option>
+              <option>40–70 м²</option>
+              <option>Від 70 м²</option>
+            </select>
+          </span>
+        </label>
+
+        <button class="search-button" (click)="searchApartments()">
+          <span>⌕</span> Знайти
+        </button>
+      </div>
+    </div>
+
+    <button class="video-button" aria-label="Переглянути відео">
+      <span class="play-icon">▶</span>
+      <span>Переглянути<br />відео про проєкт</span>
+    </button>
+
+    <div class="hero-location">
+      <span>📍</span>
+      <span>ЖК Нова Слобідка<br />Харків</span>
+    </div>
+  </section>
+
+  <!-- Переваги -->
+  <section class="benefits" id="about">
+    <div class="benefit">
+      <span class="benefit-icon">⌂</span>
+      <p>Тільки перевірені<br />оголошення</p>
+    </div>
+
+    <div class="benefit">
+      <span class="benefit-icon">♢</span>
+      <p>Безпечна угода<br />та підтримка</p>
+    </div>
+
+    <div class="benefit">
+      <span class="benefit-icon">▤</span>
+      <p>Зручна карта<br />з реальними об'єктами</p>
+    </div>
+
+    <div class="benefit">
+      <span class="benefit-icon">♡</span>
+      <p>Збереження<br />улюблених квартир</p>
+    </div>
+  </section>
+
+  <!-- Популярні квартири -->
+  <section class="popular-section" id="apartments">
+    <div class="section-heading">
+      <h2>Популярні пропозиції</h2>
+      <a href="#apartments">Дивитись усі <span>→</span></a>
+    </div>
+
+    <div class="apartment-grid">
+      @for (apartment of apartments; track apartment.id) {
+        <article
+    class="apartment-card"
+    [class.clickable]="apartment.url"
+    (click)="openApartment(apartment)"
+    [attr.tabindex]="apartment.url ? 0 : null"
+    (keydown.enter)="openApartment(apartment)">
+          <div class="apartment-image">
+            <img
+              [src]="apartment.image"
+              [alt]="apartment.name"
+            />
+
+            <span class="apartment-type">Квартира</span>
+
+            <button
+              class="favorite-button"
+              [class.is-favorite]="apartment.isFavorite"
+              (click)="$event.stopPropagation(); toggleFavorite(apartment)"
+(keydown.enter)="$event.stopPropagation()"
+              [attr.aria-label]="'Додати в обране: ' + apartment.name"
+            >
+              {{ apartment.isFavorite ? '♥' : '♡' }}
+            </button>
+          </div>
+
+          <div class="apartment-info">
+            <h3>{{ apartment.price | currency:'USD':'symbol':'1.0-0' }}</h3>
+
+            <p class="apartment-address">
+              <span>⌖</span>
+              {{ apartment.address }}
+              <span class="dot">•</span>
+              {{ apartment.district }}
+            </p>
+
+            <div class="apartment-details">
+              <span>♙ {{ apartment.rooms }} кімнати</span>
+              <span>▣ {{ apartment.area }} м²</span>
+              <span>▥ {{ apartment.floor }}/{{ apartment.totalFloors }} поверх</span>
+            </div>
+          </div>
+        </article>
+      } @empty {
+        <p class="empty-message">Квартир поки немає.</p>
+      }
+    </div>
+  </section>
+</div>
